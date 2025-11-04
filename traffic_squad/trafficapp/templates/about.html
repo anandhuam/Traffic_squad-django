@@ -1,0 +1,119 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container-xxl bg-primary pb-5" style="padding-top: 150px;">
+    <div class="container text-center">
+        <h1 class="text-white animated zoomIn">About us</h1>
+    </div>
+</div>
+<!-- About Start -->
+<div class="container-xxl py-6">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6 wow zoomIn" data-wow-delay="0.1s">
+                <img class="img-fluid" src="{% static 'user/img/logo.jpg' %}" alt="About Traffic Squad">
+            </div>
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="d-inline-block border rounded-pill text-primary px-4 mb-3">About Traffic Squad</div>
+                <h2 class="mb-4">Smart Traffic Management & Public Safety Platform</h2>
+                <p class="mb-4">
+                    Traffic Squad is a digital initiative inspired by mParivahan, tailored specifically for the Kerala
+                    Motor Vehicles Department. We empower both citizens and enforcement officers to access vehicle
+                    details, report traffic violations, and promote road safety using modern technology.
+                </p>
+                <div class="row g-3 mb-4">
+                    <div class="col-12 d-flex">
+                        <div class="flex-shrink-0 btn-lg-square rounded-circle bg-primary">
+                            <i class="fa fa-car text-white"></i>
+                        </div>
+                        <div class="ms-4">
+                            <h6>Vehicle Verification</h6>
+                            <span>Instant access to vehicle RC, insurance, PUC, and ownership details through a secure
+                                system.</span>
+                        </div>
+                    </div>
+                    <div class="col-12 d-flex">
+                        <div class="flex-shrink-0 btn-lg-square rounded-circle bg-primary">
+                            <i class="fa fa-exclamation-triangle text-white"></i>
+                        </div>
+                        <div class="ms-4">
+                            <h6>Violation Reporting</h6>
+                            <span>Citizens can report traffic rule violations with images, location data, and
+                                timestamps.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- About End -->
+
+
+<!-- Features Start -->
+<div class="container-xxl py-6">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-5 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="d-inline-block border rounded-pill text-primary px-4 mb-3">Core Features</div>
+                <h2 class="mb-4">Why Choose Traffic Squad?</h2>
+                <p>
+                    Traffic Squad integrates the best of technology with the mission of the Kerala MVD to ensure safer
+                    roads, smarter enforcement, and an empowered public.
+                </p>
+                <p>
+                    Whether you're a citizen checking your vehicle's status or an officer tracking a reported violation,
+                    our platform is built for speed, accuracy, and transparency.
+                </p>
+            </div>
+            <div class="col-lg-7">
+                <div class="row g-5">
+                    <div class="col-sm-6 wow fadeIn" data-wow-delay="0.1s">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="flex-shrink-0 btn-square bg-primary rounded-circle me-3">
+                                <i class="fa fa-car-side text-white"></i>
+                            </div>
+                            <h6 class="mb-0">Live Vehicle Info</h6>
+                        </div>
+                        <span>Get real-time data from the Kerala MVD for any registered vehicle.</span>
+                    </div>
+
+                    <div class="col-sm-6 wow fadeIn" data-wow-delay="0.2s">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="flex-shrink-0 btn-square bg-primary rounded-circle me-3">
+                                <i class="fa fa-map-marked-alt text-white"></i>
+                            </div>
+                            <h6 class="mb-0">Geo-Tagged Reports</h6>
+                        </div>
+                        <span>Location data helps MVD quickly verify and respond to incidents.</span>
+                    </div>
+
+                    <div class="col-sm-6 wow fadeIn" data-wow-delay="0.3s">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="flex-shrink-0 btn-square bg-primary rounded-circle me-3">
+                                <i class="fa fa-camera text-white"></i>
+                            </div>
+                            <h6 class="mb-0">Photo/Video Evidence</h6>
+                        </div>
+                        <span>Upload images and videos to support your violation reports securely.</span>
+                    </div>
+
+                    <div class="col-sm-6 wow fadeIn" data-wow-delay="0.4s">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="flex-shrink-0 btn-square bg-primary rounded-circle me-3">
+                                <i class="fa fa-id-card text-white"></i>
+                            </div>
+                            <h6 class="mb-0">RC & License Validation</h6>
+                        </div>
+                        <span>Verify driving licenses, registration numbers, and owner data safely.</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- Features End -->
+{% endblock content %}

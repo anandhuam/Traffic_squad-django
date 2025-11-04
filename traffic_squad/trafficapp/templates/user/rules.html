@@ -1,0 +1,27 @@
+{% extends "user/header.html" %}
+{% load static %}
+{% block content %}
+<div class="bg-dark " style="padding-top: 150px;">
+    <div class="container text-center">
+        <h2 class="fw-bold text-danger mb-3 py-3">Traffic Rules</h2>
+    </div>
+</div>
+
+<div class="container py-5">
+    {% if rules %}
+        <div class="list-group">
+            {% for rule in rules %}
+            <div class="list-group-item list-group-item-action flex-column align-items-start mb-3 shadow-sm rounded">
+                <div class="d-flex w-100 justify-content-between">
+                    <h5 class="mb-1 text-primary">{{ rule.title }}</h5>
+                </div>
+                <p class="mb-1 text-secondary">{{ rule.description|linebreaksbr }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-center text-muted fs-5">No traffic rules found.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

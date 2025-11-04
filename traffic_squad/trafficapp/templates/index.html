@@ -1,0 +1,62 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container-xxl bg-primary hero-header">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6 text-center text-lg-start">
+                <h1 class="text-white mb-4 animated zoomIn">Your Digital Partner for Safer Roads</h1>
+                <p class="text-white pb-3 animated zoomIn">Traffic Squad helps you access MVD services, vehicle
+                    information, challans, and road safety tools all in one platform - inspired by mParivahan, made for
+                    Kerala.</p>
+                
+            </div>
+            <div class="col-lg-6 text-center text-lg-start">
+                <img class="img-fluid animated zoomIn" src="{% static 'user/img/logo.jpg' %}"
+                    alt="Traffic App Illustration">
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Default About Section -->
+<div class="container-xxl py-6">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6 wow zoomIn" data-wow-delay="0.1s">
+                <img class="img-fluid" src="{% static 'user/img/log.jpg' %}" alt="About Traffic Squad">
+            </div>
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="d-inline-block border rounded-pill text-primary px-4 mb-3">About Traffic Squad</div>
+                <h2 class="mb-4">Digitally Empowering Citizens & Authorities</h2>
+                <p class="mb-4">Traffic Squad is a smart platform for citizens and enforcement officers to access
+                    real-time vehicle data, report violations, view challans, and promote road safety awareness across
+                    Kerala.</p>
+                <div class="row g-3 mb-4">
+                    <div class="col-12 d-flex">
+                        <div class="flex-shrink-0 btn-lg-square rounded-circle bg-primary">
+                            <i class="fa fa-car text-white"></i>
+                        </div>
+                        <div class="ms-4">
+                            <h6>Vehicle Details</h6>
+                            <span>Find vehicle registration, insurance, fitness, and PUC information instantly.</span>
+                        </div>
+                    </div>
+                    <div class="col-12 d-flex">
+                        <div class="flex-shrink-0 btn-lg-square rounded-circle bg-primary">
+                            <i class="fa fa-exclamation-triangle text-white"></i>
+                        </div>
+                        <div class="ms-4">
+                            <h6>Violation Reporting</h6>
+                            <span>Submit evidence of traffic rule violations directly to MVD with geo-tagged
+                                data.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

@@ -1,0 +1,74 @@
+{% extends 'user/header.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="container-xxl bg-primary pb-5" style="padding-top: 150px;">
+    <div class="container text-center">
+        <h1 class="text-white animated zoomIn">Your Challans</h1>
+        <p class="text-white-50">Manage and pay your traffic challans</p>
+    </div>
+</div>
+
+<!-- Challan Table -->
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Challan History</h4>
+        </div>
+        <div class="card-body p-4">
+
+            {% if challans %}
+            <div class="table-responsive">
+                <table class="table table-bordered align-middle table-hover">
+                    <thead class="table-dark text-center">
+                        <tr>
+                            <th>Challan & Offense</th>
+                            <th>Amount</th>
+                            <th>Vehicle</th>
+                            <th>Image</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for challan in challans %}
+                        <tr class="text-center">
+                            <td>
+                                <strong>#{{ challan.challan_number }}</strong><br>
+                                <small class="text-muted">{{ challan.offense }}</small>
+                            </td>
+                            <td>₹{{ challan.fine_amount }}</td>
+                            <td>
+                                {{ challan.vehicle.vehicle_number }}<br>
+                                <small class="text-muted">{{ challan.vehicle.vehicle_type }}</small>
+                            </td>
+                            <td>
+                                {% if challan.image %}
+                                <img src="{{ challan.image.url }}" alt="Challan Image" width="80"
+                                    class="rounded shadow-sm">
+                                {% else %}
+                                <span class="text-muted">No Image</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if challan.status == 'paid' %}
+                                    <span class="badge bg-success">Paid</span>
+                                {% else %}
+                                  <a href="{% url 'pay_challan' %}?challan_id={{ challan.challan_id }}" class="btn btn-sm btn-warning">Pay Now</a>
+                                {% endif %}
+
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+            {% else %}
+            <p class="text-muted text-center">No challans found.</p>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+{% endblock content %}

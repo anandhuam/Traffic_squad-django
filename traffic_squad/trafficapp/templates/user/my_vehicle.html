@@ -1,0 +1,86 @@
+{% extends "user/header.html" %}
+{% load static %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="container-xxl bg-primary text-light py-5">
+    <div class="container text-center">
+        <h2 class="fw-bold">🚗 My Vehicles</h2>
+        <p class="lead">View and manage your registered vehicles</p>
+    </div>
+</div>
+
+<!-- Messages -->
+<div class="container mt-4">
+    <div class="col-md-6 mx-auto">
+        {% if messages %}
+        <div id="messages-container">
+            {% for message in messages %}
+            <div class="alert alert-success text-center shadow-sm rounded">{{ message }}</div>
+            {% endfor %}
+        </div>
+        <script>
+            setTimeout(() => {
+                const container = document.getElementById('messages-container');
+                if (container) {
+                    container.style.display = 'none';
+                }
+            }, 2000);
+        </script>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Vehicles List: 2 per row -->
+<div class="container my-5">
+    {% if vehicles %}
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+        {% for vehicle in vehicles %}
+        <div class="col">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="card-title mb-2 fw-bold">
+                        {{ vehicle.vehicle_number }}
+                    </h5>
+                    <p class="mb-1">
+                        {% if vehicle.vehicle_type|lower == "car" %}
+                        🚗 <strong>Car</strong>
+                        {% elif vehicle.vehicle_type|lower == "bike" %}
+                        🏍️ <strong>Bike</strong>
+                        {% elif vehicle.vehicle_type|lower == "bus" %}
+                        🚌 <strong>Bus</strong>
+                        {% elif vehicle.vehicle_type|lower == "truck" %}
+                        🚚 <strong>Truck</strong>
+                        {% elif vehicle.vehicle_type|lower == "auto" %}
+                        🚖 <strong>Auto</strong>
+                        {% else %}
+                        🚘 <strong>{{ vehicle.vehicle_type }}</strong>
+                        {% endif %}
+                    </p>
+
+                    <!-- Color Badge -->
+                    <p class="mb-1">
+                        🎨 Color: 
+                        <span class="badge rounded-pill" style="background-color: {{ vehicle.color|default:'#ccc' }}; color: white;">
+                            {{ vehicle.color }}
+                        </span>
+                    </p>
+
+                    <!-- Fuel -->
+                    <p class="mb-1">⛽ Fuel Type: <strong>{{ vehicle.fuel_type }}</strong></p>
+
+                    <!-- Registration -->
+                    <p class="mb-0">📅 Registered: <strong>{{ vehicle.registration_date }}</strong></p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <p class="text-muted fs-5">You have not added any vehicles yet.</p>
+        <a href="{% url 'add_vehicle' %}" class="btn btn-outline-primary">Add Vehicle</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

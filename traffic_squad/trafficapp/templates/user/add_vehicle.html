@@ -1,0 +1,133 @@
+{% extends "user/header.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container-xxl bg-primary pb-5" style="padding-top: 150px;">
+    <div class="container text-center">
+        <h2 class="fw-bold text-light">🚗 Add Your Vehicle</h2>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <div class="text-center mb-4">
+        <p class="text-muted">Register your vehicle to keep track of traffic records and challans.</p>
+    </div>
+
+    <!-- Display messages -->
+    <div class="col-6 m-auto">
+        {% if messages %}
+        <div id="messages-container">
+            {% for message in messages %}
+            <div class="alert alert-success text-center">{{ message }}</div>
+            {% endfor %}
+        </div>
+        <script>
+            setTimeout(() => {
+                const container = document.getElementById('messages-container');
+                if (container) {
+                    container.style.display = 'none';
+                }
+            }, 2000);
+        </script>
+        {% endif %}
+    </div>
+
+    <!-- Vehicle Form -->
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card border-0 shadow-lg rounded-4">
+                <div class="card-body p-5 bg-dark">
+                    <form method="post" action="{% url 'add_vehicle' %}">
+                        {% csrf_token %}
+
+                        <div class="row g-4">
+                            <!-- Vehicle Number -->
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="vehicle_number" name="vehicle_number"
+                                        placeholder="Vehicle Number" required>
+                                    <label for="vehicle_number">Vehicle Number</label>
+                                </div>
+                            </div>
+
+                            <!-- Vehicle Type -->
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <select class="form-select" id="vehicle_type" name="vehicle_type" required>
+                                        <option value="" disabled selected>Select vehicle type</option>
+                                        <option value="Car">Car</option>
+                                        <option value="Bike">Bike</option>
+                                        <option value="Truck">Truck</option>
+                                        <option value="Bus">Bus</option>
+                                        <option value="Auto">Auto</option>
+                                    </select>
+                                    <label for="vehicle_type">Vehicle Type</label>
+                                </div>
+                            </div>
+
+                            <!-- Color -->
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <select class="form-select" id="color" name="color" required>
+                                        <option selected disabled value="">Select Color</option>
+                                        <option value="White">White</option>
+                                        <option value="Black">Black</option>
+                                        <option value="Silver">Silver</option>
+                                        <option value="Gray">Gray</option>
+                                        <option value="Blue">Blue</option>
+                                        <option value="Red">Red</option>
+                                        <option value="Green">Green</option>
+                                        <option value="Yellow">Yellow</option>
+                                        <option value="Orange">Orange</option>
+                                        <option value="Brown">Brown</option>
+                                    </select>
+                                    <label for="color">Color</label>
+                                </div>
+
+                            </div>
+
+                            <!-- Fuel Type -->
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <select class="form-select" id="fuel_type" name="fuel_type" required>
+                                        <option value="" disabled selected>Select fuel type</option>
+                                        <option value="Petrol">Petrol</option>
+                                        <option value="Diesel">Diesel</option>
+                                        <option value="Electric">Electric</option>
+                                        <option value="Hybrid">Hybrid</option>
+                                    </select>
+                                    <label for="fuel_type">Fuel Type</label>
+                                </div>
+                            </div>
+
+                            <!-- Registration Date -->
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="date" class="form-control" id="registration_date"
+                                        name="registration_date" required>
+                                    <label for="registration_date">Registration Date</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="text-end mt-4">
+                            <button type="submit" class="btn btn-primary rounded-pill px-4 py-2">
+                                <i class="bi bi-plus-circle me-2"></i> Add Vehicle
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+            <!-- Optional Back Link -->
+            <div class="text-center mt-4">
+                <a href="{% url 'user_home' %}" class="text-decoration-none text-muted">
+                    ← Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

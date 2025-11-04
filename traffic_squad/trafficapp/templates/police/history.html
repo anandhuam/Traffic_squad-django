@@ -1,0 +1,61 @@
+{% extends "police/header.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4">🚔 Challan History</h2>
+
+    <!-- 🔍 Search Form -->
+    <form method="get" class="row justify-content-center mb-4">
+        <div class="col-md-6">
+            <input type="text" name="q" class="form-control" placeholder="Search by Challan Number" value="{{ request.GET.q }}">
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Search</button>
+        </div>
+    </form>
+
+    {% if challans %}
+        <table class="table table-bordered table-hover shadow-sm">
+            <thead class="table-dark text-center">
+                <tr>
+                    <th>#</th>
+                    <th>Challan Info</th>
+                    <th>Vehicle & Owner Info</th>
+                    <th>Offense</th>
+                    <th>Fine (₹)</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for challan in challans %}
+                    <tr>
+                        <td class="text-center align-middle">{{ forloop.counter }}</td>
+                        <td class="align-middle">
+                            <span class="badge bg-primary">#{{ challan.challan_number }}</span>
+                        </td>
+                        <td>
+                            <small>Vehicle No:</small> <b>{{ challan.vehicle.vehicle_number }}</b><br>
+                            <small>Type:</small> {{ challan.vehicle.vehicle_type }}<br>
+                            <small>Owner:</small> <b>{{ challan.vehicle.user.name }}</b><br>
+                            <small>Phone:</small> {{ challan.vehicle.user.phone_number }}<br>
+                            <small>Address:</small> {{ challan.vehicle.user.address }}
+                        </td>
+                        <td class="align-middle"><b>{{ challan.offense }}</b></td>
+                        <td class="align-middle"><b>₹{{ challan.fine_amount }}</b></td>
+                        <td class="align-middle text-center">
+                            {% if challan.status == "paid" %}
+                                <span class="badge bg-success px-3 py-2">✅ Paid</span>
+                            {% else %}
+                                <span class="badge bg-danger px-3 py-2">❌ Unpaid</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="alert alert-warning text-center">No challan history found.</div>
+    {% endif %}
+</div>
+{% endblock %}

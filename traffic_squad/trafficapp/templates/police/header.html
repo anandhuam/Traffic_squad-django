@@ -1,0 +1,208 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>CPolice </title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+  <!-- Favicons -->
+  <link href="{% static 'master/assets/img/favicon.png' %}" rel="icon">
+  <link href="{% static 'assets/img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.gstatic.com" rel="preconnect">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <link
+    href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
+    rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{% static 'master/assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'master/assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'master/assets/vendor/boxicons/css/boxicons.min.css' %}" rel="stylesheet">
+  <link href="{% static 'master/assets/vendor/quill/quill.snow.css' %}" rel="stylesheet">
+  <link href="{% static 'master/assets/vendor/quill/quill.bubble.css' %}" rel="stylesheet">
+  <link href="{% static 'master/assets/vendor/remixicon/remixicon.css' %}" rel="stylesheet">
+  <link href="{% static 'master/assets/vendor/simple-datatables/style.css' %}" rel="stylesheet">
+
+  <!-- Template Main CSS File -->
+  <link href="{% static 'master/assets/css/style.css' %}" rel="stylesheet">
+  <style>
+    header {
+      background: linear-gradient(to right, #d6d0d5, #939597);
+    }
+  </style>
+
+
+
+
+
+</head>
+
+<body>
+
+<!-- ======= Header ======= -->
+<header id="header" class="header fixed-top d-flex align-items-center bg-dark px-4 shadow-sm">
+
+  <!-- Logo & Sidebar Toggle -->
+  <div class="d-flex align-items-center justify-content-between w-100 ">
+
+    <!-- Left Side: Logo and Toggle -->
+    <div class="d-flex align-items-center">
+      <!-- Sidebar toggle -->
+      <i class="bi bi-list toggle-sidebar-btn text-white fs-4 me-3 text-dark"></i>
+
+      <!-- Logo -->
+      <a href="#" class="d-flex align-items-center text-white text-decoration-none">
+        <i class="bi bi-shield-lock-fill fs-4 me-2 text-dark"></i>
+        <span class="fs-5 fw-semibold text-dark">Police Admin Panel</span>
+      </a>
+    </div>
+
+    <!-- Right Side: User Info -->
+    <div class="d-flex align-items-center">
+
+      <!-- Optional: Display username if available -->
+      <span class="text-primary me-3 d-none d-md-inline">Welcome <strong>{{ a.name }}</strong></span>
+
+      <!-- User Dropdown -->
+      <div class="dropdown">
+        <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle"
+           id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="bi bi-person-circle fs-4"></i>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark" aria-labelledby="userDropdown">
+         
+          <li><hr class="dropdown-divider"></li>
+          <li>
+            <a class="dropdown-item text-danger" href="{% url 'common_logout' %}">
+              <i class="bi bi-box-arrow-right me-2"></i> Logout
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+</header>
+<!-- End Header -->
+
+
+
+
+
+<aside id="sidebar" class="sidebar">
+
+  <ul class="sidebar-nav" id="sidebar-nav">
+
+    <li class="nav-item">
+      <a class="nav-link collapsed" href="{% url 'police_home' %}">
+        <i class="bi bi-speedometer2"></i>
+        <span>Dashboard</span>
+      </a>
+    </li> 
+
+    <li class="nav-item">
+      <a class="nav-link collapsed" data-bs-target="#challan-nav" data-bs-toggle="collapse" href="#">
+        <i class="bi bi-receipt-cutoff"></i><span>Challan</span><i class="bi bi-chevron-down ms-auto"></i>
+      </a>
+      <ul id="challan-nav" class="nav-content collapse" data-bs-parent="#sidebar-nav">
+        <li>
+          <a href="{% url 'add_challan' %}">
+            <i class="bi bi-plus-circle"></i><span>Add Challan</span>
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'challan_history' %}">
+            <i class="bi bi-clock-history"></i><span>Challan History</span>
+          </a>
+        </li>
+      </ul>
+    </li>
+
+    <li class="nav-item">
+      <a class="nav-link collapsed" data-bs-target="#rule-nav" data-bs-toggle="collapse" href="#">
+        <i class="bi bi-traffic-cone"></i><span>Traffic Rules</span><i class="bi bi-chevron-down ms-auto"></i>
+      </a>
+      <ul id="rule-nav" class="nav-content collapse" data-bs-parent="#sidebar-nav">
+        <li>
+          <a href="{% url 'rules_list' %}">
+            <i class="bi bi-list-ul"></i><span>Rules List</span>
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'add_traffic_rule' %}">
+            <i class="bi bi-plus-square"></i><span>Add Rule</span>
+          </a>
+        </li>
+      </ul>
+    </li>
+
+    <li class="nav-item">
+      <a class="nav-link collapsed" href="{% url 'news_police' %}">
+        <i class="bi bi-newspaper"></i>
+        <span>Latest News</span>
+      </a>
+    </li> 
+
+    <li class="nav-item">
+      <a class="nav-link collapsed" href="{% url 'police_profile' %}">
+        <i class="bi bi-person-badge"></i>
+        <span>My Profile</span>
+      </a>
+    </li> 
+
+    <li class="nav-item">
+      <a class="nav-link collapsed d-flex align-items-center" href="{% url 'common_logout' %}"
+        onclick="return confirm('Are you sure you want to logout?');">
+        <i class="bi bi-box-arrow-right fs-5 me-2 text-danger"></i>
+        <span class="text-danger fw-bold">Logout</span>
+      </a>
+    </li> 
+
+  </ul>
+
+</aside>
+
+
+
+
+
+  <main id="main" class="main">
+
+    {% block content %}
+
+    {% endblock content %}
+
+  </main><!-- End #main -->
+
+
+
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i
+      class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="{% static 'master/assets/vendor/apexcharts/apexcharts.min.js' %}"></script>
+  <script src="{% static 'master/assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'master/assets/vendor/chart.js/chart.umd.js' %}"></script>
+  <script src="{% static 'master/assets/vendor/echarts/echarts.min.js' %}"></script>
+  <script src="{% static 'master/assets/vendor/quill/quill.js' %}"></script>
+  <script src="{% static 'master/assets/vendor/simple-datatables/simple-datatables.js' %}"></script>
+  <script src="{% static 'master/assets/vendor/tinymce/tinymce.min.js' %}"></script>
+  <script src="{% static 'master/assets/vendor/php-email-form/validate.js' %}"></script>
+
+  <!-- Template Main JS File -->
+  <script src="{% static 'master/assets/js/main.js' %}"></script>
+
+
+
+</body>
+
+</html>

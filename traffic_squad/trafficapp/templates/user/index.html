@@ -1,0 +1,76 @@
+{% extends 'user/header.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container-xxl py-5 mt-1" style="background: linear-gradient(135deg, #4a90e2, #50e3c2); color: white;">
+    <div class="container">
+        <div class="row align-items-center py-4 mt-5">
+            <div class="col-lg-6 text-center text-lg-start mt-5">
+                <h1 class="mb-4 fw-bold" >
+                    Welcome, {{ a.name }}!
+                </h1>
+                <p class="lead mb-0" style="text-shadow: 1px 1px 3px rgba(0,0,0,0.3);">
+                    Access your vehicle information, challans, traffic updates, and more with Traffic Squad — your digital partner for safer roads in Kerala.
+                </p>
+            </div>
+            <div class="col-lg-6 text-center text-lg-end mt-4 mt-lg-0">
+                <img class="img-fluid rounded shadow-lg" src="{% static 'user/img/p.png' %}" alt="Traffic App Illustration" style="max-width: 250px;">
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- User Dashboard Quick Links -->
+<div class="container-xxl py-5 bg-light">
+    <div class="container">
+        <div class="row g-4 justify-content-center">
+
+            <!-- Add Vehicle -->
+            <div class="col-md-3 text-center">
+                <a href="{% url 'add_vehicle' %}" class="text-decoration-none">
+                    <div class="card p-4 shadow-sm">
+                        <i class="fa fa-car fa-3x mb-3 text-primary"></i>
+                        <h5>Add Vehicle</h5>
+                    </div>
+                </a>
+            </div>
+
+            <!-- View Challans -->
+            <div class="col-md-3 text-center">
+                <a href="{% url 'my_challan' %}" class="text-decoration-none">
+                    <div class="card p-4 shadow-sm">
+                        <i class="fa fa-file-invoice fa-3x mb-3 text-primary"></i>
+                        <h5>View Challans</h5>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Traffic Updates -->
+            <div class="col-md-3 text-center">
+                <a href="{% url 'rules_user' %}" class="text-decoration-none">
+                    <div class="card p-4 shadow-sm">
+                        <i class="fa fa-exclamation-triangle fa-3x mb-3 text-primary"></i>
+                        <h5>Traffic Updates</h5>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Latest News -->
+            <div class="col-md-3 text-center">
+                <a href="{% url 'news_user' %}" class="text-decoration-none">
+                    <div class="card p-4 shadow-sm">
+                        <i class="fa fa-newspaper fa-3x mb-3 text-primary"></i>
+                        <h5>Latest News</h5>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock content %}

@@ -1,0 +1,62 @@
+{% extends "Master/header.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-primary">📰 Add Latest Traffic News</h2>
+        <p class="text-muted">Post important updates for citizens — accidents, diversions, and alerts.</p>
+    </div>
+
+   <div class="col-5 m-auto">
+     <!-- Display messages -->
+    {% if messages %}
+        <div id="messages-container">
+            {% for message in messages %}
+                <div class="alert alert-success text-center">{{ message }}</div>
+            {% endfor %}
+        </div>
+        <script>
+            setTimeout(() => {
+                const container = document.getElementById('messages-container');
+                if (container) {
+                    container.style.display = 'none';
+                }
+            }, 2000); 
+        </script>
+    {% endif %}
+   </div>
+
+    <!-- News Form Card -->
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-lg rounded-4 bg-dark">
+                <div class="card-body p-5 ">
+                    <form method="post" action="{% url 'news' %}">
+                        {% csrf_token %}
+
+                        <div class="form-floating mb-4 bg-success">
+                            <input type="text" class="form-control" id="title" name="title" placeholder="News Title" required>
+                            <label for="title">News Title</label>
+                        </div>
+
+                        <div class="form-floating mb-4 bg-success">
+                            <textarea class="form-control" placeholder="Enter news description" id="description" name="description" style="height: 150px" required></textarea>
+                            <label for="description">Description</label>
+                        </div>
+
+                        <div class="text-end">
+                            <button type="submit" class="btn btn-primary rounded-pill px-4 py-2">
+                                <i class="fa fa-paper-plane me-2"></i>Post News
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,148 @@
+{% extends "Master/header.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-primary">👮 Police Registration</h2>
+        <p class="text-muted">Register a new police officer below.</p>
+    </div>
+
+    <!-- Display messages -->
+    <div class="col-6 m-auto">
+        {% if messages %}
+            <div id="messages-container">
+                {% for message in messages %}
+                    <div class="alert alert-success text-center">{{ message }}</div>
+                {% endfor %}
+            </div>
+            <script>
+                setTimeout(() => {
+                    const container = document.getElementById('messages-container');
+                    if (container) {
+                        container.style.display = 'none';
+                    }
+                }, 2000);
+            </script>
+        {% endif %}
+    </div>
+
+    <!-- Form Card -->
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card border-0 shadow-lg rounded-4">
+                <div class="card-body p-5 bg-secondary">
+                    <form method="POST" action="{% url 'police_register' %}" onsubmit="return validateForm()">
+                        {% csrf_token %}
+                        <div class="row g-3">
+
+                            <!-- Full Name -->
+                            <div class="col-md-6">
+                                <label for="name" class="form-label text-white">Full Name</label>
+                                <input type="text" class="form-control" id="name" name="name" required>
+                            </div>
+
+                            <!-- City -->
+                            <div class="col-md-6">
+                                <label for="city" class="form-label text-white">City</label>
+                                <input type="text" class="form-control" id="city" name="city" required>
+                            </div>
+
+                            <!-- District -->
+                            <div class="col-md-6">
+                                <label for="district" class="form-label text-white">District</label>
+                                <select class="form-select" id="district" name="district" required>
+                                    <option value="" disabled selected>Select District</option>
+                                    <option value="Thiruvananthapuram">Thiruvananthapuram</option>
+                                    <option value="Kollam">Kollam</option>
+                                    <option value="Pathanamthitta">Pathanamthitta</option>
+                                    <option value="Alappuzha">Alappuzha</option>
+                                    <option value="Kottayam">Kottayam</option>
+                                    <option value="Idukki">Idukki</option>
+                                    <option value="Ernakulam">Ernakulam</option>
+                                    <option value="Thrissur">Thrissur</option>
+                                    <option value="Palakkad">Palakkad</option>
+                                    <option value="Malappuram">Malappuram</option>
+                                    <option value="Kozhikode">Kozhikode</option>
+                                    <option value="Wayanad">Wayanad</option>
+                                    <option value="Kannur">Kannur</option>
+                                    <option value="Kasaragod">Kasaragod</option>
+                                </select>
+                            </div>
+
+                            <!-- Phone Number -->
+                            <div class="col-md-6">
+                                <label for="phone_number" class="form-label text-white">Phone Number</label>
+                                <input type="text" class="form-control" id="phone_number" name="phone_number" required>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="col-md-6">
+                                <label for="email" class="form-label text-white">Email</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+
+                            <!-- Address -->
+                            <div class="col-md-6">
+                                <label for="address" class="form-label text-white">Address</label>
+                                <textarea class="form-control" id="address" name="address" rows="2" required></textarea>
+                            </div>
+
+                            <!-- Username -->
+                            <div class="col-md-6">
+                                <label for="username" class="form-label text-white">Username</label>
+                                <input type="text" class="form-control" id="username" name="username" required>
+                            </div>
+
+                            <!-- Password -->
+                            <div class="col-md-6">
+                                <label for="password" class="form-label text-white">Password</label>
+                                <input type="password" class="form-control" id="password" name="password" required>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg">✅ Register Police</button>
+                        </div>
+                    </form>
+
+                    <!-- ✅ JavaScript for Validation -->
+                    <script>
+                        function validateForm() {
+                            const phone = document.getElementById("phone_number").value.trim();
+                            const email = document.getElementById("email").value.trim();
+
+                            const phonePattern = /^[6-9]\d{9}$/;
+                            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                            // Phone validation
+                            if (!phonePattern.test(phone)) {
+                                alert("📱 Invalid phone number. Must be 10 digits and start with 6, 7, 8, or 9.");
+                                return false;
+                            }
+
+                            // Email validation
+                            if (!emailPattern.test(email)) {
+                                alert("📧 Invalid email format.");
+                                return false;
+                            }
+
+                            return true; // Allow form submission
+                        }
+                    </script>
+                </div>
+            </div>
+
+            <!-- Back Link -->
+            <div class="text-center mt-4">
+                <a href="{% url 'admin_home' %}" class="text-decoration-none text-muted">
+                    ← Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

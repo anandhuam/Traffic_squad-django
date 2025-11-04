@@ -1,0 +1,57 @@
+{% extends "police/header.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-10">
+      <div class="text-center py-5 my-5 bg-light rounded-4 shadow-lg">
+
+       
+
+        <!-- Welcome Text -->
+        <h2 class="fw-bold text-dark">🚦 Welcome, Officer</h2>
+        <p class="lead text-muted">This is your control center for maintaining traffic safety and enforcing regulations.</p>
+
+        <!-- Highlights -->
+        <div class="row mt-5">
+          <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-3 h-100">
+              <div class="card-body text-center">
+                <i class="bi bi-clipboard-plus fs-2 text-success mb-2"></i>
+                <h5 class="card-title">Issue Challans</h5>
+                <p class="card-text text-muted">Quickly generate traffic challans for violators.</p>
+                <a href="{% url 'add_challan' %}" class="btn btn-outline-success btn-sm">Create Challan</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-3 h-100">
+              <div class="card-body text-center">
+                <i class="bi bi-card-checklist fs-2 text-primary mb-2"></i>
+                <h5 class="card-title">View Reports</h5>
+                <p class="card-text text-muted">Check previous challans, offender history & activity logs.</p>
+                <a href="{% url 'challan_history' %}" class="btn btn-outline-primary btn-sm">View Reports</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-3 h-100">
+              <div class="card-body text-center">
+                <i class="bi bi-newspaper fs-2 text-warning mb-2"></i>
+                <h5 class="card-title">Latest Traffic News</h5>
+                <p class="card-text text-muted">Stay updated on traffic alerts, changes, and safety tips.</p>
+                <a href="{% url 'news_police' %}" class="btn btn-outline-warning btn-sm">Read News</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

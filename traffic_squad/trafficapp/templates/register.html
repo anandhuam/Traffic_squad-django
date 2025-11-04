@@ -1,0 +1,146 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container-xxl bg-primary pb-5" style="padding-top: 150px;">
+    <div class="container text-center">
+        <h1 class="text-white animated zoomIn">Register Here</h1>
+    </div>
+</div>
+  <div class="col-lg-6 m-auto">
+    {% if messages %}
+        <div id="messages-container">
+            {% for message in messages %}
+                <h6 class="alert alert-success p-2">{{ message }}</h6>
+            {% endfor %}
+        </div>
+        <script>
+          setTimeout(() => {
+              const container = document.getElementById('messages-container');
+              if (container) {
+                  container.style.display = 'none';
+              }
+          }, 2500);
+        </script>
+      {% endif %}
+  </div>
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-10">
+      <div class="card shadow">
+        <div class="card-body bg-dark p-4 text-white">
+          <form method="post" onsubmit="return validateForm();">
+            {% csrf_token %}
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="id_name" class="form-label">Name</label>
+                <input type="text" class="form-control" name="name" id="id_name" required>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="id_email" class="form-label">Email</label>
+                <input type="email" class="form-control" name="email" id="id_email" required>
+                <small id="emailError" class="text-danger"></small>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="id_address" class="form-label">Address</label>
+                <textarea class="form-control" name="address" id="id_address" rows="3" required></textarea>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="id_place" class="form-label">Place</label>
+                <input type="text" class="form-control" name="place" id="id_place" required>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="id_phone_number" class="form-label">Phone Number</label>
+                <input type="text" class="form-control" name="phone_number" id="id_phone_number" required>
+                <small id="phoneError" class="text-danger"></small>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="id_username" class="form-label">Username</label>
+                <input type="text" class="form-control" name="username" id="id_username" required>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="id_password" class="form-label">Password</label>
+                <input type="password" class="form-control" name="password" id="id_password" required>
+                <small id="passwordError" class="text-danger"></small>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="id_confirm_password" class="form-label">Confirm Password</label>
+                <input type="password" class="form-control" name="confirm_password" id="id_confirm_password" required>
+                <small id="confirmError" class="text-danger"></small>
+              </div>
+            </div>
+
+            <div class="d-grid mt-3">
+              <button type="submit" class="btn btn-primary">Register</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JavaScript Validation -->
+<script>
+  function validateForm() {
+    let valid = true;
+
+    // Clear all error messages
+    document.getElementById('emailError').innerText = "";
+    document.getElementById('phoneError').innerText = "";
+    document.getElementById('passwordError').innerText = "";
+    document.getElementById('confirmError').innerText = "";
+
+    // Get form values
+    const phone = document.getElementById('id_phone_number').value.trim();
+    const email = document.getElementById('id_email').value.trim();
+    const password = document.getElementById('id_password').value;
+    const confirmPassword = document.getElementById('id_confirm_password').value;
+
+    // Phone Validation
+    const phonePattern = /^[6-9]\d{9}$/;
+    if (!phonePattern.test(phone)) {
+      document.getElementById('phoneError').innerText = "Phone must be 10 digits and start with 6, 7, 8, or 9.";
+      valid = false;
+    }
+
+    // Email Validation
+    const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+    if (!emailPattern.test(email)) {
+      document.getElementById('emailError').innerText = "Invalid email format.";
+      valid = false;
+    }
+
+    // Password Length Check
+    if (password.length < 6) {
+      document.getElementById('passwordError').innerText = "Password must be at least 6 characters long.";
+      valid = false;
+    }
+
+    // Password Match Check
+    if (password !== confirmPassword) {
+      document.getElementById('confirmError').innerText = "Passwords do not match.";
+      valid = false;
+    }
+
+    return valid;
+  }
+</script>
+
+{% endblock content %}

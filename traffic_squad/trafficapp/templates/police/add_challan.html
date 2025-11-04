@@ -1,0 +1,191 @@
+{% extends "police/header.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+    .card-title {
+        font-weight: 600;
+    }
+
+    .vehicle-info-card {
+        background: linear-gradient(145deg, #6c757d, #495057);
+        color: #fff;
+    }
+
+    .vehicle-info-card p span {
+        color: #f8f9fa;
+        font-weight: 500;
+    }
+
+    .vehicle-owner-details {
+        font-size: 0.85rem;
+        opacity: 0.9;
+    }
+
+    #vehicle-error {
+        font-size: 0.9rem;
+    }
+
+    .form-control:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    }
+
+    .btn-primary {
+        font-weight: 600;
+        padding: 10px;
+        background: linear-gradient(45deg, #007bff, #0056b3);
+        border: none;
+    }
+
+    .btn-primary:hover {
+        background: linear-gradient(45deg, #0056b3, #003d80);
+    }
+
+    .section-heading {
+        font-size: 1.7rem;
+        font-weight: bold;
+    }
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="bg-white p-5 rounded shadow-lg">
+                <h2 class="text-center mb-4 text-primary section-heading">🚓 Add Traffic Challan</h2>
+
+                {% if messages %}
+        <div id="messages-container">
+            {% for message in messages %}
+                <h6 class="alert alert-success p-2">{{ message }}</h6>
+            {% endfor %}
+        </div>
+        <script>
+          setTimeout(() => {
+              const container = document.getElementById('messages-container');
+              if (container) {
+                  container.style.display = 'none';
+              }
+          }, 1500);
+        </script>
+      {% endif %}
+
+                <div class="row p-2 bg-light rounded">
+                    <!-- Vehicle Info Column -->
+                    <div class="col-md-6 mb-3">
+                        <div class="card border-0 shadow-sm vehicle-info-card">
+                            <div class="card-body">
+                                <h5 class="card-title mb-3">🔍 Vehicle & Owner Info</h5>
+                                <div id="vehicle-info">
+                                    <p><strong> Type:</strong> <span id="v-type">-</span></p>
+                                    <p><strong> Color:</strong> <span id="v-color">-</span></p>
+                                    <p><strong> Fuel Type:</strong> <span id="v-fuel">-</span></p>
+                                    <p><strong> Registration Date:</strong> <span id="v-date">-</span></p>
+                                    <hr>
+                                    <div class="vehicle-owner-details">
+                                        <p><strong>👤 Owner Name:</strong> <span id="v-owner-name">-</span></p>
+                                        <p><strong>🏠 Address:</strong> <span id="v-owner-address">-</span></p>
+                                        <p><strong>📞 Phone:</strong> <span id="v-owner-phone">-</span></p>
+                                    </div>
+                                    <p id="vehicle-error" class="text-warning fw-bold mt-3"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Column -->
+                    <div class="col-md-6">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title text-secondary mb-3">📄 Challan Details</h5>
+                                <form method="post" id="challanForm" enctype="multipart/form-data">
+                                    {% csrf_token %}
+
+                                    <div class="mb-3">
+                                        <label for="vehicle_number" class="form-label">Vehicle Number</label>
+                                        <input type="text" class="form-control" id="vehicle_number"
+                                            name="vehicle_number" placeholder="e.g. KA01AB1234" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="offense" class="form-label">⚠️ Offense</label>
+                                        <select class="form-select" id="offense" name="offense" required>
+                                            <option value="" disabled selected>Select an offense</option>
+                                            <option value="Signal Jumping">Signal Jumping</option>
+                                            <option value="Over Speeding">Over Speeding</option>
+                                            <option value="Drunk Driving">Drunk Driving</option>
+                                            <option value="No Seatbelt">No Seatbelt</option>
+                                            <option value="Driving Without License">Driving Without License</option>
+                                            <option value="Triple Riding">Triple Riding</option>
+                                            <option value="Helmet Not Worn">Helmet Not Worn</option>
+                                            <option value="Mobile Phone Usage While Driving">Mobile Phone Usage While
+                                                Driving</option>
+                                            <option value="Parking Violation">Parking Violation</option>
+                                            <option value="Expired Insurance">Expired Insurance</option>
+                                            <option value="No Pollution Certificate">No Pollution Certificate</option>
+                                            <option value="Driving Without Registration">Driving Without Registration
+                                            </option>
+                                            <option value="Wrong Side Driving">Wrong Side Driving</option>
+                                            <option value="Illegal U-Turn">Illegal U-Turn</option>
+                                            <option value="Obstruction to Emergency Vehicle">Obstruction to Emergency
+                                                Vehicle</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="fine_amount" class="form-label">Fine Amount (₹)</label>
+                                        <input type="number" class="form-control" id="fine_amount" name="fine_amount"
+                                            step="0.01" placeholder="Enter amount" required>
+                                    </div>
+                                     <div class="form-group">
+                                        <label>Image</label>
+                                        <input type="file" name="image" class="form-control-file mb-2">
+                                    </div>
+
+                                    <div class="d-grid">
+                                        <button type="submit" class="btn btn-primary">Add Challan</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                </div> <!-- /row -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- AJAX Script -->
+<script>
+    const vehicleInput = document.getElementById('vehicle_number');
+
+    vehicleInput.addEventListener('input', function () {
+        const vehicleNumber = this.value.trim();
+
+        if (vehicleNumber.length < 3) return;
+
+        fetch(`/get-vehicle-details/?vehicle_number=${vehicleNumber}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const v = data.vehicle;
+                    document.getElementById('v-type').textContent = v.vehicle_type;
+                    document.getElementById('v-color').textContent = v.color;
+                    document.getElementById('v-fuel').textContent = v.fuel_type;
+                    document.getElementById('v-date').textContent = v.registration_date;
+                    document.getElementById('v-owner-name').textContent = v.owner_name;
+                    document.getElementById('v-owner-address').textContent = v.owner_address;
+                    document.getElementById('v-owner-phone').textContent = v.owner_phone;
+                    document.getElementById('vehicle-error').textContent = '';
+                } else {
+                    ['v-type', 'v-color', 'v-fuel', 'v-date', 'v-owner-name', 'v-owner-address', 'v-owner-phone'].forEach(id => {
+                        document.getElementById(id).textContent = '-';
+                    });
+                    document.getElementById('vehicle-error').textContent = data.message;
+                }
+            });
+    });
+</script>
+
+{% endblock %}
